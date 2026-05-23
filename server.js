@@ -23,6 +23,9 @@ async function fetchPageContent(url) {
 }
 app.use(cors())
 app.use(express.json())
+app.get('/', (req, res) => {
+  res.send('Backend is running!')
+})
 
 const openai = new OpenAI({
   apiKey: process.env.DEEPSEEK_API_KEY,
